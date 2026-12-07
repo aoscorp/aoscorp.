@@ -1,0 +1,72 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "About.dc.html": {
+      "expand": "fill",
+      "h": 2959,
+      "is_interactive": true,
+      "title": "About us",
+      "w": 1626,
+      "x": 3166,
+      "y": -1022
+    },
+    "Contact.dc.html": {
+      "expand": "fill",
+      "h": 971,
+      "is_interactive": true,
+      "title": "Contact us",
+      "w": 1626,
+      "x": 5193,
+      "y": -888
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 3188,
+      "is_interactive": true,
+      "title": "Home",
+      "w": 1583,
+      "x": -153,
+      "y": -364
+    },
+    "Product.dc.html": {
+      "expand": "fill",
+      "h": 1518,
+      "is_interactive": true,
+      "title": "Product",
+      "w": 1583,
+      "x": 1449,
+      "y": -888
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-07T09:50:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "note-osz40n"
+  ],
+  "notes": {
+    "note-osz40n": {
+      "bold": false,
+      "kind": "title1",
+      "size": 24,
+      "text": "",
+      "w": 240,
+      "x": 2055,
+      "y": 1790
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Product.dc.html",
+    "About.dc.html",
+    "Contact.dc.html"
+  ],
+  "pages": [],
+  "title": "Ate in One Spread"
+}
