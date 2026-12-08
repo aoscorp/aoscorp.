@@ -252,3 +252,13 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; color: va
 }
 .stack--cols { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
 .send-row { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+
+/* Coming soon */
+.soon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 880px; margin: 44px auto 0; }
+.soon-card { padding: 24px; text-align: center; background: var(--pink); border: 3px solid var(--plum); border-radius: 28px; box-shadow: 8px 8px 0 var(--plum); }
+.soon-img { position: relative; display: grid; place-items: center; height: 240px; }
+.soon-img img { height: 230px; width: auto; max-width: 100%; object-fit: contain; filter: brightness(0) opacity(.22); }
+.soon-badge { position: absolute; padding: 8px 20px; font-family: var(--display); font-size: 22px; line-height: 1; color: var(--plum); background: var(--sun); border: 3px solid var(--plum); border-radius: 999px; box-shadow: 0 4px 0 var(--plum); transform: rotate(-6deg); }
+.soon-card h3 { margin-top: 18px; font-size: 32px; }
+.soon-card p { margin-top: 8px; font-size: 17px; }
+@media (max-width: 700px) { .soon-grid { grid-template-columns: minmax(0, 1fr); } }
