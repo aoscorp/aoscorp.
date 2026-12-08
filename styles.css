@@ -262,3 +262,8 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; color: va
 .soon-card h3 { margin-top: 18px; font-size: 32px; }
 .soon-card p { margin-top: 8px; font-size: 17px; }
 @media (max-width: 700px) { .soon-grid { grid-template-columns: minmax(0, 1fr); } }
+.soon-img { gap: 0; grid-auto-flow: column; justify-content: center; }
+.soon-img img { height: 200px; margin-inline: -14px; }
+.soon-img--3 img { height: 170px; margin-inline: -18px; }
+.soon-img .soon-badge { grid-area: 1 / 1 / 2 / -1; place-self: center; }
+.soon-img .soon-badge { grid-area: auto; place-self: auto; left: 50%; top: 50%; white-space: nowrap; transform: translate(-50%, -50%) rotate(-6deg); }
