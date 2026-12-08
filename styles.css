@@ -175,7 +175,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; color: va
 .swatch { flex: none; width: 24px; height: 24px; border: 3px solid var(--plum); border-radius: 50%; }
 .pct { margin-left: auto; font-weight: 700; color: var(--plum); }
 
-.info-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 40px; align-items: start; }
+.info-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 40px; align-items: start; }
 .label { padding: 22px 24px 20px; color: #1b0a2d; background: var(--paper); border: 3px solid #1b0a2d; border-radius: 6px; box-shadow: 8px 8px 0 var(--plum); }
 .label h2 { font-size: clamp(36px, 4.4vw, 50px); color: #1b0a2d; line-height: 1; }
 .label .sub { margin-top: 8px; padding-bottom: 12px; border-bottom: 10px solid #1b0a2d; font-size: 16px; line-height: 1.4; }
@@ -250,3 +250,4 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; color: va
   .ticker-track { animation: none; }
   .btn { transition: none; }
 }
+.stack--cols { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
