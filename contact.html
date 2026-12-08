@@ -15,7 +15,7 @@
 <header class="site-header"><div class="wrap">
   <a class="brand" href="index.html">A.O.S CORPORATION</a>
   <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="product.html">Product</a><a href="about.html">About us</a><a href="contact.html" aria-current="page">Contact us</a></nav>
-  <a class="btn btn--small" href="product.html#order">Order now!</a>
+  <a class="btn btn--small" href="contact.html#order">Order now!</a>
 </div></header>
 <main>
 <section class="section" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap contact-grid">
@@ -30,18 +30,49 @@
       <div><dt>Social</dt><dd>yamitall_</dd></div>
     </dl>
   </div>
-  <div class="card form-card">
-    <h2>Send us a message</h2>
-    <form action="mailto:ateinonespread.corp@gmail.com" method="post" enctype="text/plain">
-      <div><label for="c-name">Name</label><input id="c-name" name="name" class="field" type="text" placeholder="Your name" autocomplete="name"></div>
-      <div><label for="c-email">Email</label><input id="c-email" name="email" class="field" type="email" placeholder="you@example.com" autocomplete="email"></div>
-      <div><label for="c-msg">Message</label><textarea id="c-msg" name="message" class="field" rows="5" placeholder="How can we help?"></textarea></div>
-      <button type="submit" class="btn">Send message</button>
-      <small>This opens your email app with the message ready to send.</small>
+  <div class="card form-card" id="order">
+    <h2>Order or send a message</h2>
+    <form id="msg-form">
+      <div><label for="c-name">Name</label><input id="c-name" class="field" type="text" placeholder="Your name" autocomplete="name" required></div>
+      <div><label for="c-contact">Phone or email</label><input id="c-contact" class="field" type="text" placeholder="How can we reach you?" autocomplete="off" required></div>
+      <div><label for="c-qty">Jars of Yam It All (415g, &#8369;199 each)</label><input id="c-qty" class="field" type="number" min="0" value="1"></div>
+      <div><label for="c-addr">Delivery address</label><input id="c-addr" class="field" type="text" placeholder="Street, barangay, city" autocomplete="street-address"></div>
+      <div><label for="c-msg">Message</label><textarea id="c-msg" class="field" rows="4" placeholder="Anything else we should know?"></textarea></div>
+      <div class="send-row">
+        <button type="submit" class="btn">Send with Gmail</button>
+        <button type="button" class="btn btn--ghost" id="use-app">Use my email app</button>
+      </div>
+      <small id="send-note">Your message opens ready to send. If it does not open, email us at ateinonespread.corp@gmail.com.</small>
     </form>
   </div>
 </div></section>
 </main>
+<script>
+(function () {
+  var TO = 'ateinonespread.corp@gmail.com';
+  var f = document.getElementById('msg-form');
+  function compose() {
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var qty = parseInt(v('c-qty'), 10) || 0;
+    var subject = qty > 0 ? 'Order: ' + qty + ' jar' + (qty > 1 ? 's' : '') + ' of Yam It All' : 'Message for A.O.S Corporation';
+    var lines = ['Name: ' + v('c-name'), 'Phone or email: ' + v('c-contact')];
+    if (qty > 0) { lines.push('Jars: ' + qty); lines.push('Delivery address: ' + v('c-addr')); }
+    if (v('c-msg')) { lines.push('', v('c-msg')); }
+    return { subject: subject, body: lines.join('\n') };
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = compose();
+    var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TO) + '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+    window.open(url, '_blank', 'noopener');
+  });
+  document.getElementById('use-app').addEventListener('click', function () {
+    if (!f.reportValidity()) return;
+    var m = compose();
+    window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+  });
+})();
+</script>
 <footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><div class="footer-brand">A.O.S CORPORATION</div><p>Ate in One Spread. Makers of Yam It All, a sunflower seed and ube spread from Tarlac City.</p></div>
